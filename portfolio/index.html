@@ -27,6 +27,8 @@
                     <li><a href="#about">About Me</a></li>
                     <li><a href="#education">Education</a></li>
                     <li><a href="#achievement">Achievements/Leaderships</a></li>
+                    <li><a href="#memories">Memories</a></li>
+                    <li><a href="#gallery">Gallery</a></li>
                 </ul>
             </nav>
         </header>
@@ -63,6 +65,26 @@
         <p>My academic journey began at Pagbilao East Elementary School, where I built the foundation of my education and developed the values and knowledge that would guide me throughout my school years. I continued my junior high school education at Pagbilao Academy Inc., where I graduated with honors. I then pursued my senior high school education at the same institution under the General Academic Strand (GAS), graduating with high honors. These experiences helped shape me into a more dedicated, hardworking, and motivated student, preparing me for the challenges and opportunities of college.</p>
         <div class="btn-group">
             <a href="#home" class="btn">Back to Home</a>
+        </div>
+    </section>
+
+    <section id="memories">
+        <h2>Memories</h2>
+        <div class="memories-layout">
+            <div class="memories-text">
+                <p>Grade 12 will always be one of the most memorable chapters of my life. It was a year filled with laughter, unforgettable experiences, challenges, and lessons that helped shape who I am today. From simple classroom moments to school activities, group works, and spending time with my classmates, every experience became a memory worth keeping.
+
+It was more than just a year of studying and preparing for the future. It was a time when friendships grew stronger, new experiences were made, and countless moments turned into stories that I will carry with me. Although those days have passed, the memories, lessons, and people who made them special will always have a place in my heart.
+
+Grade 12 may be over, but the memories will last a lifetime.</p>
+                <div class="btn-group">
+                    <a href="#home" class="btn">Back to Home</a>
+                </div>
+            </div>
+            <div class="memories-pictures">
+                <img class="memories-pic memories-pic-back" src="class.jpg" alt="Memories of Nicholai">
+                <img class="memories-pic memories-pic-front" src="11.jpg" alt="Another memory of Nicholai">
+            </div>
         </div>
     </section>
 
@@ -114,6 +136,34 @@
             <a href="#home" class="btn">Back to Home</a>
         </div>
     </section>
+
+    <section id="gallery">
+        <h2>Gallery</h2>
+        <div class="gallery-layout">
+            <div class="gallery-text">
+                
+                <div class="btn-group">
+                    <a href="#home" class="btn">Back to Home</a>
+                </div>
+            </div>
+            <img class="gallery-pic" src="class.jpg" alt="Gallery memory">
+            <img class="gallery-pic" src="11.jpg" alt="Gallery memory">
+            <img class="gallery-pic" src="casg.jpg" alt="Gallery memory">
+            <img class="gallery-pic" src="casg2.jpg" alt="Gallery memory">
+            <img class="gallery-pic" src="d.jpg" alt="Gallery memory">
+            <img class="gallery-pic" src="immer.jpg" alt="Gallery memory">
+            <img class="gallery-pic" src="intrams.jpg" alt="Gallery memory">
+            <img class="gallery-pic" src="linis.jpg" alt="Gallery memory">
+            <img class="gallery-pic" src="lucban.jpg" alt="Gallery memory">
+            <img class="gallery-pic" src="manananggal.jpg" alt="Gallery memory">
+            <img class="gallery-pic" src="pb.jpg" alt="Gallery memory">
+            <img class="gallery-pic" src="tatlo.jpg" alt="Gallery memory">
+            <img class="gallery-pic" src="trio.jpg" alt="Gallery memory">
+            <img class="gallery-pic" src="trio2.jpg" alt="Gallery memory">
+
+        </div>
+    </section>
+
     <script src="https://cdnjs.cloudflare.com/ajax/libs/typed.js/2.0.10/typed.js"></script>
     <script>
         var togglebtn=document.querySelector(".togglebtn");
@@ -166,6 +216,61 @@
             showSection(window.location.hash.slice(1) || "home");
         });
         showSection(window.location.hash.slice(1) || "home");
+
+        var memoryPictures = document.querySelectorAll(".memories-pic");
+        memoryPictures.forEach(function(picture) {
+            picture.addEventListener("click", function() {
+                memoryPictures.forEach(function(item) {
+                    item.classList.toggle("memories-pic-back");
+                    item.classList.toggle("memories-pic-front");
+                });
+            });
+        });
+
+        var galleryPictures = document.querySelectorAll(".gallery-pic");
+        function closeGalleryPopout() {
+            galleryPictures.forEach(function(item) {
+                item.classList.remove("expanded");
+                item.style.cssText = "";
+            });
+            document.body.classList.remove("gallery-open");
+            document.body.style.removeProperty("--gallery-backdrop");
+        }
+
+        galleryPictures.forEach(function(picture) {
+            picture.addEventListener("click", function() {
+                if (picture.classList.contains("expanded")) {
+                    closeGalleryPopout();
+                    return;
+                }
+
+                closeGalleryPopout();
+                var bounds = picture.getBoundingClientRect();
+                picture.style.position = "fixed";
+                picture.style.top = bounds.top + "px";
+                picture.style.left = bounds.left + "px";
+                picture.style.width = bounds.width + "px";
+                picture.style.height = bounds.height + "px";
+                picture.style.margin = "0";
+                picture.style.transform = "none";
+                picture.style.zIndex = "1001";
+                picture.style.transition = "none";
+                document.body.style.setProperty("--gallery-backdrop", 'url("' + picture.src + '")');
+                document.body.classList.add("gallery-open");
+                void picture.offsetWidth;
+
+                requestAnimationFrame(function() {
+                    picture.style.cssText = "";
+                    picture.classList.add("expanded");
+                });
+            });
+        });
+
+        document.addEventListener("keydown", function(event) {
+            if (event.key === "Escape") {
+                closeGalleryPopout();
+            }
+        });
     </script>
 </body>
 </html>
