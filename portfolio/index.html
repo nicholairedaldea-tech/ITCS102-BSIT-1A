@@ -228,13 +228,19 @@ Grade 12 may be over, but the memories will last a lifetime.</p>
         });
 
         var galleryPictures = document.querySelectorAll(".gallery-pic");
+        var galleryScrollY = 0;
         function closeGalleryPopout() {
+            var wasOpen = document.body.classList.contains("gallery-open");
             galleryPictures.forEach(function(item) {
                 item.classList.remove("expanded");
                 item.style.cssText = "";
             });
             document.body.classList.remove("gallery-open");
             document.body.style.removeProperty("--gallery-backdrop");
+            document.body.style.removeProperty("top");
+            if (wasOpen) {
+                window.scrollTo(0, galleryScrollY);
+            }
         }
 
         galleryPictures.forEach(function(picture) {
@@ -246,6 +252,7 @@ Grade 12 may be over, but the memories will last a lifetime.</p>
 
                 closeGalleryPopout();
                 var bounds = picture.getBoundingClientRect();
+                galleryScrollY = window.scrollY;
                 picture.style.position = "fixed";
                 picture.style.top = bounds.top + "px";
                 picture.style.left = bounds.left + "px";
@@ -256,6 +263,7 @@ Grade 12 may be over, but the memories will last a lifetime.</p>
                 picture.style.zIndex = "1001";
                 picture.style.transition = "none";
                 document.body.style.setProperty("--gallery-backdrop", 'url("' + picture.src + '")');
+                document.body.style.top = "-" + galleryScrollY + "px";
                 document.body.classList.add("gallery-open");
                 void picture.offsetWidth;
 

@@ -246,6 +246,9 @@ nav .navlinks li a{
     z-index: 1001;
 }
 body.gallery-open{
+    position: fixed;
+    left: 0;
+    right: 0;
     overflow: hidden;
 }
 body.gallery-open::before{
