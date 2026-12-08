@@ -175,6 +175,37 @@ Grade 12 may be over, but the memories will last a lifetime.</p>
             nav.classList.toggle("open");
         })
 
+        function closeMobileMenu() {
+            nav.classList.remove("open");
+            togglebtn.classList.remove("click");
+        }
+
+        document.addEventListener("touchstart", function(event) {
+            if (event.touches.length !== 1) return;
+            window.mobileMenuTouchStartX = event.touches[0].clientX;
+            window.mobileMenuTouchStartY = event.touches[0].clientY;
+        }, { passive: true });
+
+        document.addEventListener("touchend", function(event) {
+            if (!window.mobileMenuTouchStartX || event.changedTouches.length !== 1) return;
+
+            var touch = event.changedTouches[0];
+            var distanceX = touch.clientX - window.mobileMenuTouchStartX;
+            var distanceY = touch.clientY - window.mobileMenuTouchStartY;
+            window.mobileMenuTouchStartX = null;
+            window.mobileMenuTouchStartY = null;
+
+            if (Math.abs(distanceX) > 60 && Math.abs(distanceX) > Math.abs(distanceY)) {
+                closeMobileMenu();
+            }
+        }, { passive: true });
+
+        document.addEventListener("keydown", function(event) {
+            if (event.key === "Escape") {
+                closeMobileMenu();
+            }
+        });
+
         var typed=new Typed(".input",{
             strings:["BSIT Student", "First Year Student", "Student of DLL"],
             typeSpeed: 70,
